@@ -376,12 +376,7 @@ def api_dashboard():
     _cache["payload"] = payload
     return jsonify(payload)
 
-
-sync_from_gist()
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False)
-    @app.route("/api/update-amount", methods=["POST"])
+@app.route("/api/update-amount", methods=["POST"])
 def api_update_amount():
     body = request.get_json(silent=True) or {}
     code = str(body.get("code", "")).upper().strip()
@@ -415,3 +410,8 @@ def api_update_amount():
     _cache["payload"] = None
     return jsonify({"ok": True, "code": code, "my_amount_tl": round(amount, 2)})
 
+
+sync_from_gist()
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=False)
