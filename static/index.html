@@ -2098,6 +2098,76 @@ searchClear.addEventListener("click", clearSearch);
 
 renderMarkets();
 load(false);
+  // --- Tutar Güncelleme (UI + Backend Bağlantısı) ---
+(function initAmountUpdater() {
+  const hero = document.getElementById("portfolioHero");
+  if (!hero) return;
+
+  const box = document.createElement("div");
+  box.className = "est-box";
+  box.id = "amountUpdaterBox";
+  box.style.marginTop = "-2px";
+  box.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:12px;font-weight:700;color:var(--muted);">Tutar Güncelle (TL)</span>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <select id="updFundCode" class="icon-btn" style="padding:6px 8px;">
+          <option value="YAY">YAY</option>
+          <option value="AOY">AOY</option>
+          <option value="IJC">IJC</option>
+        </select>
+        <input id="updAmountInput" type="number" step="0.01" min="0" placeholder="Örn: 42500"
+               style="width:120px;background:var(--card-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:6px 9px;font-size:12.5px;outline:none;">
+        <button type="button" id="updSaveBtn" class="icon-btn active" style="padding:6px 11px;">Kaydet</button>
+      </div>
+    </div>
+    <div id="updStatus" style="font-size:11px;color:var(--muted);margin-top:6px;display:none;"></div>
+  `;
+  hero.insertAdjacentElement("afterend", box);
+
+  const sel = document.getElementById("updFundCode");
+  const inp = document.getElementById("updAmountInput");
+  const btn = document.getElementById("updSaveBtn");
+  const status = document.getElementById("updStatus");
+
+  btn.addEventListener("click", async () => {
+    const code = sel.value;
+    const val = inp.value.trim();
+    if (!val || Number(val) < 0) {
+      status.style.display = "block";
+      status.style.color = "var(--neg)";
+      status.textContent = "Geçerli bir TL tutarı gir.";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Kaydediliyor...";
+    status.style.display = "none";
+
+    try {
+      const res = await fetch("/api/update-amount", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, amount: val })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "Hata oluştu");
+
+      status.style.display = "block";
+      status.style.color = "var(--pos)";
+      status.textContent = `${code} tutarı ${Number(data.my_amount_tl).toLocaleString("tr-TR")} ₺ olarak güncellendi. Sayfa yenileniyor...`;
+      setTimeout(() => location.reload(), 900);
+    } catch (err) {
+      status.style.display = "block";
+      status.style.color = "var(--neg)";
+      status.textContent = "Kaydedilemedi: " + err.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Kaydet";
+    }
+  });
+})();
+
 </script>
 </body>
 </html>
