@@ -381,3 +381,37 @@ sync_from_gist()
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
+    @app.route("/api/update-amount", methods=["POST"])
+def api_update_amount():
+    body = request.get_json(silent=True) or {}
+    code = str(body.get("code", "")).upper().strip()
+    raw_amount = body.get("amount")
+
+    if not code or raw_amount is None:
+        return jsonify({"ok": False, "error": "Eksik parametre"}), 400
+
+    try:
+        amount = float(str(raw_amount).replace(",", "."))
+        if amount < 0:
+            raise ValueError()
+    except ValueError:
+        return jsonify({"ok": False, "error": "Geçersiz tutar"}), 400
+
+    with _gist_lock:
+        if not HOLDINGS_FILE.exists():
+            return jsonify({"ok": False, "error": "holdings.json bulunamadı"}), 500
+        config = json.loads(HOLDINGS_FILE.read_text(encoding="utf-8-sig"))
+        funds = config.get("funds", {})
+        if code not in funds:
+            return jsonify({"ok": False, "error": f"{code} fonu bulunamadı"}), 404
+
+        funds[code]["my_amount_tl"] = round(amount, 2)
+        tmp = HOLDINGS_FILE.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(HOLDINGS_FILE)
+
+    push_to_gist(("holdings.json",))
+    _cache["timestamp"] = 0.0
+    _cache["payload"] = None
+    return jsonify({"ok": True, "code": code, "my_amount_tl": round(amount, 2)})
+
