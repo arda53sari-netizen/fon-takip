@@ -1,9 +1,12 @@
 import json
+import os
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import requests
 import yfinance as yf
 from flask import Flask, jsonify, request
 
@@ -13,9 +16,17 @@ try:
 except ImportError:
     TEFAS_AVAILABLE = False
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).resolve().parent
 HOLDINGS_FILE = BASE_DIR / "holdings.json"
+HISTORY_PATH = BASE_DIR / "history.json"
 CACHE_TTL_SECONDS = 180
+
+GIST_ID = os.getenv("GITHUB_GIST_ID", "").strip()
+GIST_TOKEN = os.getenv("GITHUB_GIST_TOKEN", "").strip()
+GIST_FILES = ("holdings.json", "history.json")
+
+_gist_lock = threading.Lock()
+_initial_sync_done = False
 
 FX_TICKERS = {
     "USD": "USDTRY=X",
@@ -33,6 +44,70 @@ CROSS_FALLBACKS = {
 
 app = Flask(__name__, static_folder="static", static_url_path="")
 _cache = {"timestamp": 0.0, "payload": None}
+
+
+def _gist_headers() -> dict:
+    return {
+        "Authorization": f"Bearer {GIST_TOKEN}",
+        "Accept": "application/vnd.github+json",
+    }
+
+
+def sync_from_gist(force: bool = False) -> None:
+    global _initial_sync_done
+    if not (GIST_ID and GIST_TOKEN):
+        return
+    with _gist_lock:
+        if _initial_sync_done and not force:
+            return
+        try:
+            resp = requests.get(
+                f"https://api.github.com/gists/{GIST_ID}",
+                headers=_gist_headers(),
+                timeout=15,
+            )
+            if resp.status_code != 200:
+                return
+            files = resp.json().get("files", {})
+            for name in GIST_FILES:
+                info = files.get(name)
+                if not info:
+                    continue
+                content = info.get("content")
+                if content is None and info.get("raw_url"):
+                    raw_resp = requests.get(info["raw_url"], timeout=15)
+                    if raw_resp.status_code == 200:
+                        content = raw_resp.text
+                if content is not None:
+                    target = BASE_DIR / name
+                    tmp = target.with_suffix(".json.tmp")
+                    tmp.write_text(content, encoding="utf-8")
+                    tmp.replace(target)
+            _initial_sync_done = True
+        except Exception:
+            pass
+
+
+def push_to_gist(names: tuple[str, ...] = GIST_FILES) -> None:
+    if not (GIST_ID and GIST_TOKEN):
+        return
+    payload_files = {}
+    for name in names:
+        path = BASE_DIR / name
+        if path.exists():
+            payload_files[name] = {"content": path.read_text(encoding="utf-8")}
+    if not payload_files:
+        return
+    with _gist_lock:
+        try:
+            requests.patch(
+                f"https://api.github.com/gists/{GIST_ID}",
+                headers=_gist_headers(),
+                json={"files": payload_files},
+                timeout=15,
+            )
+        except Exception:
+            pass
 
 
 def fetch_quote(symbol: str):
@@ -112,6 +187,7 @@ def resolve_fx(quotes: dict):
 
 
 def build_dashboard():
+    sync_from_gist()
     config = json.loads(HOLDINGS_FILE.read_text(encoding="utf-8-sig"))
     funds_cfg = config["funds"]
 
@@ -206,12 +282,6 @@ def build_dashboard():
 def index():
     return app.send_static_file("index.html")
 
-import json
-from datetime import datetime
-from pathlib import Path
-
-HISTORY_PATH = Path(__file__).resolve().parent / "history.json"
-
 
 def _load_history() -> dict:
     if not HISTORY_PATH.exists():
@@ -229,6 +299,7 @@ def _save_history(data: dict) -> None:
     tmp = HISTORY_PATH.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     tmp.replace(HISTORY_PATH)
+    push_to_gist(("history.json",))
 
 
 def update_accuracy_history(funds: list[dict], as_of_date: str | None = None) -> dict:
@@ -293,14 +364,6 @@ def update_accuracy_history(funds: list[dict], as_of_date: str | None = None) ->
     return summary
 
 
-
-
-
-
-
-
-
-
 @app.route("/api/dashboard")
 def api_dashboard():
     force = request.args.get("refresh") == "1"
@@ -313,6 +376,8 @@ def api_dashboard():
     _cache["payload"] = payload
     return jsonify(payload)
 
+
+sync_from_gist()
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
