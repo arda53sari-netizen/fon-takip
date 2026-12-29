@@ -1,0 +1,2104 @@
+﻿<!doctype html>
+<html lang="tr" data-theme="gece">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fon Takip">
+<meta name="theme-color" content="#0a0e16" id="themeMeta">
+<link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="/static/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.json">
+<title>Fon Takip</title>
+<style>
+:root,
+[data-theme="gece"] {
+  --bg: #0a0e16;
+  --bg-glow: radial-gradient(720px 300px at 50% -110px, rgba(59,130,246,0.16), transparent 72%);
+  --card: #121826;
+  --card-2: #171f30;
+  --card-hero: linear-gradient(145deg, #162036 0%, #101726 60%, #131b2c 100%);
+  --border: #222d42;
+  --border-soft: rgba(148,163,184,0.12);
+  --text: #eef2f7;
+  --muted: #8b9ab2;
+  --pos: #2dd4bf;
+  --pos-bg: rgba(45,212,191,0.12);
+  --neg: #fb7185;
+  --neg-bg: rgba(251,113,133,0.12);
+  --accent: #60a5fa;
+  --accent-soft: rgba(96,165,250,0.14);
+  --warn: #f5b971;
+  --warn-bg: rgba(245,185,113,0.14);
+  --track: rgba(255,255,255,0.07);
+  --shadow: 0 8px 24px rgba(0,0,0,0.28);
+  --fund-yay: #60a5fa;
+  --fund-aoy: #2dd4bf;
+  --fund-ijc: #fbbf24;
+  --meta-color: #0a0e16;
+}
+
+[data-theme="oled"] {
+  --bg: #000000;
+  --bg-glow: none;
+  --card: #0c0c0f;
+  --card-2: #141418;
+  --card-hero: #0c0c0f;
+  --border: #202026;
+  --border-soft: rgba(255,255,255,0.08);
+  --text: #f5f5f7;
+  --muted: #8e8e93;
+  --pos: #22c55e;
+  --pos-bg: rgba(34,197,94,0.14);
+  --neg: #ff453a;
+  --neg-bg: rgba(255,69,58,0.14);
+  --accent: #38bdf8;
+  --accent-soft: rgba(56,189,248,0.14);
+  --warn: #fbbf24;
+  --warn-bg: rgba(251,191,36,0.14);
+  --track: rgba(255,255,255,0.09);
+  --shadow: none;
+  --fund-yay: #38bdf8;
+  --fund-aoy: #22c55e;
+  --fund-ijc: #fbbf24;
+  --meta-color: #000000;
+}
+
+[data-theme="acik"] {
+  --bg: #f3f5f8;
+  --bg-glow: radial-gradient(720px 260px at 50% -110px, rgba(37,99,235,0.08), transparent 72%);
+  --card: #ffffff;
+  --card-2: #f7f9fc;
+  --card-hero: linear-gradient(145deg, #ffffff 0%, #f4f7fc 100%);
+  --border: #e2e8f0;
+  --border-soft: rgba(15,23,42,0.06);
+  --text: #0f172a;
+  --muted: #64748b;
+  --pos: #059669;
+  --pos-bg: rgba(5,150,105,0.10);
+  --neg: #dc2626;
+  --neg-bg: rgba(220,38,38,0.09);
+  --accent: #2563eb;
+  --accent-soft: rgba(37,99,235,0.10);
+  --warn: #b45309;
+  --warn-bg: rgba(245,158,11,0.14);
+  --track: rgba(15,23,42,0.08);
+  --shadow: 0 4px 16px rgba(15,23,42,0.06);
+  --fund-yay: #2563eb;
+  --fund-aoy: #0d9488;
+  --fund-ijc: #d97706;
+  --meta-color: #f3f5f8;
+}
+
+[data-theme="grafit"] {
+  --bg: #141413;
+  --bg-glow: radial-gradient(720px 280px at 50% -110px, rgba(245,158,11,0.10), transparent 72%);
+  --card: #1d1d1b;
+  --card-2: #252522;
+  --card-hero: linear-gradient(145deg, #242320 0%, #1a1a18 100%);
+  --border: #32322d;
+  --border-soft: rgba(255,248,230,0.08);
+  --text: #f3f2ed;
+  --muted: #9c9b92;
+  --pos: #34d399;
+  --pos-bg: rgba(52,211,153,0.12);
+  --neg: #f87171;
+  --neg-bg: rgba(248,113,113,0.12);
+  --accent: #f59e0b;
+  --accent-soft: rgba(245,158,11,0.14);
+  --warn: #fbbf24;
+  --warn-bg: rgba(251,191,36,0.14);
+  --track: rgba(255,255,255,0.08);
+  --shadow: 0 8px 22px rgba(0,0,0,0.28);
+  --fund-yay: #60a5fa;
+  --fund-aoy: #34d399;
+  --fund-ijc: #f59e0b;
+  --meta-color: #141413;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image: var(--bg-glow);
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+  border: 1px solid var(--border);
+  display: block;
+}
+h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.meta {
+  font-size: 11.5px; color: var(--muted); margin-top: 2px;
+  display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--pos); flex-shrink: 0;
+}
+.hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.icon-btn {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: border-color .15s, background .15s, opacity .15s;
+}
+.icon-btn:hover { border-color: var(--accent); }
+.icon-btn:active { opacity: 0.78; }
+.icon-btn.icon-only { padding: 7px 8px; }
+.icon-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.icon-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+.spin { animation: spin 0.75s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Status & Auto-Refresh Bar */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  min-height: 24px;
+}
+.status-left {
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.auto-pill {
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.auto-pill:hover { border-color: var(--accent); color: var(--text); }
+.auto-pill.on { color: var(--text); border-color: color-mix(in srgb, var(--pos) 38%, var(--border)); }
+.auto-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--muted); flex-shrink: 0;
+}
+.auto-pill.on .auto-dot { background: var(--pos); }
+
+/* FX Strip */
+.fx-bar {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 12px;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.fx-bar::-webkit-scrollbar { display: none; }
+.chip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.chip-lbl { color: var(--muted); font-weight: 600; }
+.chip-val { font-weight: 600; }
+
+/* Market Session Strip (BIST, Avrupa, ABD) */
+.mkt-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.mkt-bar::-webkit-scrollbar { display: none; }
+.mkt-chip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.mkt-chip strong { color: var(--text); font-weight: 700; }
+.mkt-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--muted);
+}
+.mkt-chip.open { border-color: color-mix(in srgb, var(--pos) 42%, var(--border)); }
+.mkt-chip.open .mkt-dot {
+  background: var(--pos);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pos) 22%, transparent);
+}
+.mkt-chip.pre { border-color: color-mix(in srgb, var(--warn) 42%, var(--border)); }
+.mkt-chip.pre .mkt-dot {
+  background: var(--warn);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn) 20%, transparent);
+}
+.mkt-chip.after { border-color: color-mix(in srgb, var(--accent) 36%, var(--border)); }
+.mkt-chip.after .mkt-dot { background: var(--accent); }
+.mkt-chip.closed .mkt-dot { background: var(--muted); opacity: 0.7; }
+
+/* 1. Portfolio Hero Summary Card (Per-Fund Breakdown) */
+.hero-card {
+  background: var(--card-hero);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.hero-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-base-line {
+  font-size: 12px;
+  color: var(--muted);
+}
+.hero-base-line strong {
+  color: var(--text);
+  font-weight: 800;
+}
+
+/* Allocation stacked bar */
+.alloc-bar {
+  display: flex;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--track);
+  gap: 2px;
+  margin-bottom: 10px;
+}
+.alloc-seg { height: 100%; transition: width .3s ease; min-width: 2px; }
+
+/* Per-fund breakdown rows */
+.fund-break-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.fund-break-row {
+  background: color-mix(in srgb, var(--card-2) 78%, transparent);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--fc, var(--accent));
+  border-radius: 11px;
+  padding: 9px 11px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+.fund-break-row:hover {
+  border-color: var(--border);
+  border-left-color: var(--fc, var(--accent));
+  background: var(--card-2);
+}
+.fund-break-row:active { transform: scale(0.992); }
+.fund-break-row.selected {
+  background: color-mix(in srgb, var(--fc, var(--accent)) 8%, var(--card-2));
+  border-color: color-mix(in srgb, var(--fc, var(--accent)) 62%, var(--border));
+  border-left-color: var(--fc, var(--accent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc, var(--accent)) 22%, transparent);
+}
+.fb-sel {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--fc, var(--accent));
+  background: color-mix(in srgb, var(--fc, var(--accent)) 14%, transparent);
+  padding: 1.5px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.fb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.fb-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.fb-code {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.fb-share {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--track);
+  padding: 1.5px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.fb-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.fb-bal {
+  white-space: nowrap;
+}
+.fb-bal strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.fb-metrics {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  margin-left: auto;
+}
+.fb-metrics strong { font-weight: 700; }
+.fb-sep { opacity: 0.45; }
+.fb-prices {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--border-soft);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.fb-prices strong {
+  color: var(--text);
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.delta-pill {
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.delta-pill.pos { background: var(--pos-bg); color: var(--pos); }
+.delta-pill.neg { background: var(--neg-bg); color: var(--neg); }
+.delta-pill.neu { background: var(--track); color: var(--muted); }
+
+/* Compact summary footer row */
+.hero-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--muted);
+}
+.hero-foot-left strong { color: var(--text); font-weight: 800; }
+.hero-foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.hero-foot-note {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 5px;
+  opacity: 0.85;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+
+/* Main Tabs */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.tab {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.tab.active {
+  background: var(--accent-soft);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+/* Estimate Card */
+.est-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 13px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  box-shadow: var(--shadow);
+}
+.est-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.est-title { font-weight: 700; font-size: 13.5px; }
+.est-mid { font-size: 12px; color: var(--text); }
+.est-mid span { color: var(--muted); }
+.est-note { font-size: 11px; color: var(--muted); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-soft); }
+
+/* 3. Hisse vs. Kur Etkisi Ayrışması */
+.split-box {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-soft);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.split-item {
+  background: color-mix(in srgb, var(--card-2) 65%, transparent);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+.split-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+.split-lbl {
+  color: var(--muted);
+  font-weight: 700;
+}
+.split-val {
+  font-weight: 800;
+  font-size: 12px;
+}
+.split-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+.split-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width .3s ease;
+}
+.split-fill.pos { background: var(--pos); }
+.split-fill.neg { background: var(--neg); }
+.split-fill.neu { background: var(--muted); opacity: 0.5; }
+.split-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.fx-chip-mini {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 6px;
+}
+.fx-chip-mini.pos { background: var(--pos-bg); color: var(--pos); }
+.fx-chip-mini.neg { background: var(--neg-bg); color: var(--neg); }
+.fx-chip-mini.neu { background: var(--track); color: var(--muted); }
+@media (max-width: 380px) {
+  .split-box { grid-template-columns: 1fr; }
+}
+
+/* 4. Donut Chart Card */
+.donut-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 13px 13px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.donut-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.donut-title { font-size: 13px; font-weight: 700; }
+.seg-mini {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+.seg-btn {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.seg-btn.active {
+  background: var(--card-2);
+  color: var(--text);
+}
+.donut-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.donut-svg-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  flex-shrink: 0;
+}
+.donut-svg { width: 100%; height: 100%; display: block; }
+.donut-slice {
+  cursor: pointer;
+  transition: opacity .18s ease, stroke-width .18s ease;
+}
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  padding: 22px;
+}
+.dc-val { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.dc-lbl {
+  font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 2px;
+  line-height: 1.2; max-width: 90px; overflow: hidden; text-overflow: ellipsis;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.donut-legend {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+}
+.leg-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 3px 5px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: background .15s, opacity .15s;
+  min-width: 0;
+}
+.leg-item:hover, .leg-item.active { background: var(--track); }
+.leg-left { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.leg-dot { width: 8px; height: 8px; border-radius: 3px; flex-shrink: 0; }
+.leg-name {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-weight: 600;
+}
+.leg-val { color: var(--muted); font-weight: 700; flex-shrink: 0; }
+.donut-foot { font-size: 10.5px; color: var(--muted); margin-top: 8px; }
+
+/* 3. Search + 2. Sort Toolbar */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-icon {
+  position: absolute;
+  left: 11px;
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 9px 34px 9px 34px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.search-clear {
+  position: absolute;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: var(--track);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.search-clear.show { display: inline-flex; }
+
+.sort-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.sort-row::-webkit-scrollbar { display: none; }
+.sort-btn {
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.sort-btn.active {
+  background: var(--accent-soft);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* Lists & Mini Weight Bars */
+.list {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.sec-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--card-2);
+  border-bottom: 1px solid var(--border);
+}
+.sec-hd-sub { font-weight: 600; opacity: 0.85; white-space: nowrap; }
+
+.row {
+  padding: 10px 12px 9px;
+  border-bottom: 1px solid var(--border-soft);
+  transition: background .12s;
+}
+.row:last-child { border-bottom: none; }
+.row:hover { background: color-mix(in srgb, var(--text) 2.5%, transparent); }
+.row-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.row-left { min-width: 0; flex: 1; }
+.sym {
+  font-weight: 800;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.w-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.impact-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 6px;
+}
+.impact-pill.pos { background: var(--pos-bg); color: var(--pos); }
+.impact-pill.neg { background: var(--neg-bg); color: var(--neg); }
+.impact-pill.neu { background: var(--track); color: var(--muted); }
+.miss-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 6px;
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.name {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.right { text-align: right; white-space: nowrap; flex-shrink: 0; }
+.tl-pct { font-size: 13.5px; font-weight: 800; }
+.sub-price { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* Slim weight progress bar under every holding */
+.mini-bar-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+  margin-top: 7px;
+}
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width .3s ease;
+}
+
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+
+.empty {
+  padding: 20px 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.clear-link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  margin-top: 6px;
+  text-decoration: underline;
+}
+
+/* Footer note */
+.foot-note {
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 6px;
+  opacity: 0.85;
+}
+
+/* Responsive mobile tweak for Donut */
+@media (pointer: coarse), (max-width: 640px) {
+  .search-input { font-size: 16px; }
+}
+@media (max-width: 440px) {
+  .icon-btn { padding: 6px 8px; }
+  .icon-btn.icon-only { padding: 6px 7px; }
+  .refresh-label { display: none; }
+}
+@media (max-width: 480px) {
+  .fb-metrics { margin-left: 0; width: 100%; }
+  .delta-pill { font-size: 12px; padding: 3px 8px; }
+  .donut-body { flex-direction: column; align-items: stretch; gap: 10px; }
+  .donut-svg-wrap { margin: 0 auto; width: 152px; height: 152px; }
+  .donut-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 350px) {
+  .donut-legend { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="/static/apple-touch-icon.png" alt="" class="brand-mark" onerror="this.style.display='none'">
+    <div>
+      <h1>Fon Takip</h1>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <button type="button" class="icon-btn" id="themeBtn" title="Tema değiştir">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>
+      <span id="themeLabel">Gece</span>
+    </button>
+    <button type="button" class="icon-btn icon-only" id="privacyBtn" title="Tutarları gizle / göster" aria-label="Tutarları gizle veya göster" aria-pressed="false">
+      <svg id="eyeOpenIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      <svg id="eyeOffIcon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-3.16 4.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+    </button>
+    <button type="button" class="icon-btn" id="refreshBtn" title="Verileri yenile">
+      <svg id="refreshIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      <span class="refresh-label">Yenile</span>
+    </button>
+  </div>
+</header>
+
+<div class="status-bar">
+  <div class="status-left">
+    <span class="live-dot" id="liveDot"></span>
+    <span id="updated">Yükleniyor...</span>
+  </div>
+  <button type="button" class="auto-pill on" id="autoBtn" title="Otomatik yenilemeyi aç / kapat">
+    <span class="auto-dot"></span>
+    <span id="autoLabel">Oto 03:00</span>
+  </button>
+</div>
+
+<div class="mkt-bar" id="mktBar" aria-label="Piyasa seans durumları"></div>
+<div class="fx-bar" id="fxBar"></div>
+
+<!-- 1. Fon Bazlı Portföy Hesaplama Kartı -->
+<section class="hero-card" id="portfolioHero" style="display:none"></section>
+
+
+<div class="tabs">
+  <button class="tab active" id="tabHoldings">Hisseler</button>
+  <button class="tab" id="tabOverlaps">Çakışma (Overlap)</button>
+</div>
+
+<!-- Seçili fon özeti -->
+<div class="est-box" id="estBox" style="display:none"></div>
+
+<!-- 4. Fon Dağılım Halkası (Donut Grafik) -->
+<div class="donut-card" id="donutCard" style="display:none">
+  <div class="donut-head">
+    <div class="donut-title" id="donutTitle">Fon Dağılımı</div>
+    <div class="seg-mini">
+      <button class="seg-btn active" data-mode="top10">İlk 10</button>
+      <button class="seg-btn" data-mode="sector">Sektör</button>
+      <button class="seg-btn" data-mode="fx">Döviz</button>
+    </div>
+  </div>
+  <div class="donut-body">
+    <div class="donut-svg-wrap">
+      <svg class="donut-svg" viewBox="0 0 160 160" id="donutSvg"></svg>
+      <div class="donut-center">
+        <div class="dc-val" id="dcVal">—</div>
+        <div class="dc-lbl" id="dcLbl"></div>
+      </div>
+    </div>
+    <div class="donut-legend" id="donutLegend"></div>
+  </div>
+  <div class="donut-foot" id="donutFoot" style="display:none"></div>
+</div>
+
+<!-- 3. Kompakt Arama + 2. Sıralama -->
+<div class="toolbar" id="toolbar">
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="search" class="search-input" id="searchInput" placeholder="Hisse veya kod ara (ör. NVDA, Aselsan)..." autocomplete="off" spellcheck="false">
+    <button type="button" class="search-clear" id="searchClear" aria-label="Temizle">×</button>
+  </div>
+  <div class="sort-row" id="sortRow"></div>
+</div>
+
+<div class="list" id="contentList"></div>
+<div class="list" id="missingList" style="display:none"></div>
+
+<div class="foot-note">Veriler yerel Flask sunucusundan ve KAP rapor ağırlıklarından üretilir; yatırım tavsiyesi değildir.</div>
+
+<script>
+const THEMES = [
+  { id: "gece", label: "Gece", meta: "#0a0e16" },
+  { id: "oled", label: "OLED", meta: "#000000" },
+  { id: "acik", label: "Açık", meta: "#f3f5f8" },
+  { id: "grafit", label: "Grafit", meta: "#141413" }
+];
+
+const FUND_COLORS = {
+  YAY: "var(--fund-yay)",
+  AOY: "var(--fund-aoy)",
+  IJC: "var(--fund-ijc)"
+};
+
+const PALETTE = [
+  "#60a5fa", "#2dd4bf", "#fbbf24", "#a78bfa", "#fb7185",
+  "#34d399", "#f97316", "#38bdf8", "#e879f9", "#94a3b8",
+  "#64748b", "#475569"
+];
+
+// Gösterge amaçlı sektör eşlemesi (YAY, AOY, IJC portföy hisseleri)
+const SECTOR_MAP = {
+  // Yarı iletken & ekipman
+  NVDA: "Yarı İletken", AMD: "Yarı İletken", AVGO: "Yarı İletken", MRVL: "Yarı İletken",
+  ADI: "Yarı İletken", ALAB: "Yarı İletken", TXN: "Yarı İletken", MPWR: "Yarı İletken",
+  LRCX: "Yarı İletken", ASML: "Yarı İletken", TER: "Yarı İletken", TSM: "Yarı İletken",
+  NXPI: "Yarı İletken", SLAB: "Yarı İletken", QCOM: "Yarı İletken", PI: "Yarı İletken",
+  POWI: "Yarı İletken", PENG: "Yarı İletken", ON: "Yarı İletken", RMBS: "Yarı İletken",
+  MTSI: "Yarı İletken", CRDO: "Yarı İletken", NVTS: "Yarı İletken", WOLF: "Yarı İletken",
+  KOPN: "Yarı İletken", AOSL: "Yarı İletken", NVEC: "Yarı İletken", NVDL: "Yarı İletken",
+  // Bellek & depolama
+  MU: "Bellek & Depolama", SNDK: "Bellek & Depolama", STX: "Bellek & Depolama", WDC: "Bellek & Depolama",
+  // AI, yazılım & bulut
+  MSFT: "AI & Yazılım", GOOGL: "AI & Yazılım", AMZN: "AI & Yazılım", META: "AI & Yazılım",
+  PLTR: "AI & Yazılım", APP: "AI & Yazılım", ANT: "AI & Yazılım",
+  IONQ: "AI & Kuantum", CBRS: "AI & Kuantum",
+  // Donanım & optik
+  AAPL: "Donanım & Optik", SMSN: "Donanım & Optik", "SMSN.L": "Donanım & Optik", LITE: "Donanım & Optik",
+  // Uzay
+  SPCX: "Uzay & Havacılık",
+  // Alternatif Enerji (AOY)
+  "VWS.CO": "Rüzgar Enerjisi", "ORSTED.CO": "Rüzgar Enerjisi", "NDX1.DE": "Rüzgar Enerjisi",
+  FSLR: "Güneş Enerjisi", NXT: "Güneş Enerjisi", ARRY: "Güneş Enerjisi", ENPH: "Güneş Enerjisi",
+  "SLR.MC": "Güneş Enerjisi", SHLS: "Güneş Enerjisi", RUN: "Güneş Enerjisi", "SCATC.OL": "Güneş Enerjisi",
+  "NPI.TO": "Şebeke & Üretim", "EDP.LS": "Şebeke & Üretim", "IBE.MC": "Şebeke & Üretim",
+  "VER.VI": "Şebeke & Üretim", CWEN: "Şebeke & Üretim", GEV: "Şebeke & Üretim",
+  "VBK.DE": "Biyoenerji",
+  MCHP: "Güç Elektroniği", AEIS: "Güç Elektroniği",
+  // Yerli savunma & teknoloji (IJC)
+  "ASELS.IS": "Savunma Elektroniği", "ALTNY.IS": "Savunma Elektroniği",
+  "ATATP.IS": "Yerli Teknoloji", "FONET.IS": "Yerli Teknoloji", "HTTBT.IS": "Yerli Teknoloji",
+  "ESCOM.IS": "Yerli Teknoloji", "MOBTL.IS": "Yerli Teknoloji", "PENTA.IS": "Yerli Teknoloji",
+  "ALCTL.IS": "Yerli Teknoloji", "SMART.IS": "Yerli Teknoloji"
+};
+
+const state = {
+  data: null,
+  selectedFund: "YAY",
+  view: "holdings",
+  sortBy: "weight",      // weight | gainers | losers | impact
+  search: "",
+  donutMode: "top10",    // top10 | sector | fx
+  activeSliceIdx: null,
+  onlyShared: false,
+  heroMode: "all_in",    // all_in | split
+  privacy: false,
+  autoRefresh: true
+};
+const AUTO_REFRESH_SEC = 180;
+const MASK_TL = "••••• ₺";
+let nextRefreshAt = 0;
+let lastLoadAt = 0;
+let isLoading = false;
+
+try {
+  const savedHeroMode = localStorage.getItem("fon_takip_hero_mode_v4");
+  if (savedHeroMode === "split" || savedHeroMode === "all_in") state.heroMode = savedHeroMode;
+  state.privacy = localStorage.getItem("fon_takip_privacy") === "1";
+  const savedAuto = localStorage.getItem("fon_takip_auto_refresh");
+  if (savedAuto === "0") state.autoRefresh = false;
+} catch (_) {}
+
+function applyPrivacyUI() {
+  const btn = document.getElementById("privacyBtn");
+  const openIco = document.getElementById("eyeOpenIcon");
+  const offIco = document.getElementById("eyeOffIcon");
+  if (!btn) return;
+  btn.classList.toggle("active", state.privacy);
+  btn.setAttribute("aria-pressed", state.privacy ? "true" : "false");
+  btn.title = state.privacy ? "Tutarları göster" : "Tutarları gizle";
+  if (openIco) openIco.style.display = state.privacy ? "none" : "block";
+  if (offIco) offIco.style.display = state.privacy ? "block" : "none";
+}
+
+function fmtCountdown(totalSec) {
+  const s = Math.max(0, Math.floor(totalSec));
+  const mm = String(Math.floor(s / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  return `${mm}:${ss}`;
+}
+
+function updateAutoBtn() {
+  const btn = document.getElementById("autoBtn");
+  const lbl = document.getElementById("autoLabel");
+  if (!btn || !lbl) return;
+  btn.classList.toggle("on", state.autoRefresh);
+  if (!state.autoRefresh) {
+    lbl.textContent = "Oto: Kapalı";
+    btn.title = "Otomatik yenilemeyi aç (3 dk)";
+  } else if (isLoading) {
+    lbl.textContent = "Yenileniyor...";
+    btn.title = "Veriler güncelleniyor";
+  } else {
+    const remain = nextRefreshAt > 0 ? Math.max(0, Math.ceil((nextRefreshAt - Date.now()) / 1000)) : AUTO_REFRESH_SEC;
+    lbl.textContent = `Oto ${fmtCountdown(remain)}`;
+    btn.title = "Otomatik yenilemeyi kapat";
+  }
+}
+
+applyPrivacyUI();
+updateAutoBtn();
+
+// Theme bootstrap
+function applyTheme(id) {
+  const t = THEMES.find(x => x.id === id) || THEMES[0];
+  document.documentElement.setAttribute("data-theme", t.id);
+  document.getElementById("themeLabel").textContent = t.label;
+  const meta = document.getElementById("themeMeta");
+  if (meta) meta.setAttribute("content", t.meta);
+  const iosBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+  if (iosBar) iosBar.setAttribute("content", t.id === "acik" ? "default" : "black-translucent");
+  try { localStorage.setItem("fon_takip_theme", t.id); } catch (_) {}
+}
+try {
+  applyTheme(localStorage.getItem("fon_takip_theme") || "gece");
+} catch (_) {
+  applyTheme("gece");
+}
+document.getElementById("themeBtn").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const idx = THEMES.findIndex(x => x.id === cur);
+  applyTheme(THEMES[(idx + 1) % THEMES.length].id);
+  if (state.data) render();
+};
+
+// Formatting helpers (tr-TR)
+const fmtPct = (v, digits = 2) => v == null ? "—" : `${v > 0 ? "+" : ""}${v.toLocaleString("tr-TR", { minimumFractionDigits: digits, maximumFractionDigits: digits })}%`;
+const fmtWeight = v => v == null ? "—" : `%${v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const fmtPrice = v => v == null ? "—" : v.toLocaleString("tr-TR", { minimumFractionDigits: v < 2 ? 4 : 2, maximumFractionDigits: v < 2 ? 4 : 2 });
+const fmtTL = (v, signed = false) => {
+  if (v == null) return "—";
+  const sign = signed ? (v > 0 ? "+" : (v < 0 ? "-" : "")) : (v < 0 ? "-" : "");
+  return `${sign}${Math.abs(v).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₺`;
+};
+const fmtMyTL = (v, signed = false) => state.privacy ? MASK_TL : fmtTL(v, signed);
+const clsPct = v => v > 0 ? "pos" : (v < 0 ? "neg" : "");
+const pillCls = v => v > 0 ? "pos" : (v < 0 ? "neg" : "neu");
+
+const normText = s => (s || "")
+  .toLocaleLowerCase("tr-TR")
+  .replace(/ı/g, "i")
+  .replace(/ğ/g, "g")
+  .replace(/ü/g, "u")
+  .replace(/ş/g, "s")
+  .replace(/ö/g, "o")
+  .replace(/ç/g, "c");
+
+const el = (tag, attrs = {}, text = "") => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "style" && typeof v === "object") {
+      for (const [sk, sv] of Object.entries(v)) {
+        if (sk.startsWith("--")) {
+          n.style.setProperty(sk, sv);
+        } else {
+          n.style[sk] = sv;
+        }
+      }
+    } else {
+      n.setAttribute(k, v);
+    }
+  }
+  if (text !== "") n.textContent = text;
+  return n;
+};
+
+const svgEl = (tag, attrs = {}) => {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+};
+
+function calcStockFxSplit(fund, fxMap) {
+  let stockContrib = 0;
+  let fxContrib = 0;
+  let coveredWeight = 0;
+
+  (fund.holdings || []).forEach(h => {
+    const w = h.weight || 0;
+    if (h.stock_pct == null || w <= 0) return;
+
+    const cur = h.currency || "USD";
+    // TL cinsli hisselerde kur etkisi 0 kabul edilir
+    const fxPct = (cur === "TRY" || cur === "TL")
+      ? 0
+      : (fxMap && fxMap[cur] && fxMap[cur].pct != null ? fxMap[cur].pct : null);
+
+    const sR = h.stock_pct / 100.0;
+    let fR = 0;
+    if (fxPct != null) {
+      fR = fxPct / 100.0;
+    } else if (h.tl_pct != null && (1 + sR) !== 0) {
+      // Yedek: API kur yüzdesi vermezse tl_pct ve stock_pct'ten türet
+      fR = (1 + h.tl_pct / 100.0) / (1 + sR) - 1;
+    }
+
+    // (1+s)*(1+f) - 1 = s + f + s*f (çapraz etkiyi oransal değil, kur tarafında net fark olarak tut)
+    const totalR = (1 + sR) * (1 + fR) - 1;
+    const pureStock = sR;
+    const pureFx = totalR - pureStock;
+
+    stockContrib += (w / 100.0) * (pureStock * 100.0);
+    fxContrib += (w / 100.0) * (pureFx * 100.0);
+    coveredWeight += w;
+  });
+
+  return { stockContrib, fxContrib, coveredWeight };
+}
+
+function calcContribution(h) {
+  if (h.tl_pct == null) return null;
+  return (h.weight / 100.0) * h.tl_pct;
+}
+
+function buildDonutData(fund) {
+  const mode = state.donutMode;
+  const holdings = [...(fund.holdings || [])].sort((a, b) => b.weight - a.weight);
+  const covered = holdings.reduce((s, h) => s + h.weight, 0);
+  const eqTarget = fund.total_equity_weight || covered;
+  const cashW = Math.max(0, fund.cash_weight || 0);
+  const missingW = Math.max(0, eqTarget - covered);
+
+  let slices = [];
+  let defaultVal = "";
+  let defaultLbl = "";
+  let foot = "";
+
+  if (mode === "top10") {
+    const top10 = holdings.slice(0, 10);
+    const topSum = top10.reduce((s, h) => s + h.weight, 0);
+    const restSum = Math.max(0, covered - topSum);
+
+    top10.forEach((h, i) => {
+      slices.push({ label: h.symbol, sub: h.name, value: h.weight, color: PALETTE[i % 10] });
+    });
+    if (restSum > 0.05) {
+      slices.push({ label: "Diğer", sub: "Diğer doğrulanan hisseler", value: restSum, color: "#64748b" });
+    }
+    if (missingW > 0.5) {
+      slices.push({ label: "% Eksik", sub: "PDF'te kesik sütun", value: missingW, color: "#9a6b3e" });
+    }
+    if (cashW > 0.05) {
+      slices.push({ label: "Nakit/Repo", sub: "Ters repo & para piyasası", value: cashW, color: "#334155" });
+    }
+    defaultVal = `%${topSum.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`;
+    defaultLbl = "İlk 10 Hisse";
+    foot = missingW > 0.5
+      ? `Dilimlere dokunarak oranı inceleyebilirsin. IJC raporunda ~%${missingW.toLocaleString("tr-TR", { maximumFractionDigits: 1 })} kesik sütun ayrı gösterilir.`
+      : `Dilime veya etikete dokunarak pozisyon ağırlığını görebilirsin.`;
+  } else if (mode === "sector") {
+    const map = {};
+    holdings.forEach(h => {
+      const sec = SECTOR_MAP[h.symbol] || "Diğer";
+      map[sec] = (map[sec] || 0) + h.weight;
+    });
+    const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+    entries.forEach(([k, v], i) => {
+      slices.push({ label: k, sub: "Sektör ağırlığı", value: v, color: PALETTE[i % PALETTE.length] });
+    });
+    if (missingW > 0.5) {
+      slices.push({ label: "% Eksik", sub: "PDF'te kesik sütun", value: missingW, color: "#9a6b3e" });
+    }
+    if (cashW > 0.05) {
+      slices.push({ label: "Nakit/Repo", sub: "Ters repo & para piyasası", value: cashW, color: "#334155" });
+    }
+    if (entries.length) {
+      defaultVal = `%${entries[0][1].toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`;
+      defaultLbl = entries[0][0];
+    }
+    foot = "Sektör sınıflaması gösterge amaçlıdır.";
+  } else {
+    const fxMap = {};
+    holdings.forEach(h => {
+      const cur = h.currency || "USD";
+      fxMap[cur] = (fxMap[cur] || 0) + h.weight;
+    });
+    const entries = Object.entries(fxMap).sort((a, b) => b[1] - a[1]);
+    entries.forEach(([k, v], i) => {
+      slices.push({ label: k, sub: `${k} cinsi hisseler`, value: v, color: PALETTE[i % PALETTE.length] });
+    });
+    if (missingW > 0.5) {
+      slices.push({ label: "% Eksik", sub: "PDF'te kesik sütun", value: missingW, color: "#9a6b3e" });
+    }
+    if (cashW > 0.05) {
+      slices.push({ label: "Nakit/Repo", sub: "TL nakit / ters repo", value: cashW, color: "#334155" });
+    }
+    if (entries.length) {
+      defaultVal = `%${entries[0][1].toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`;
+      defaultLbl = `${entries[0][0]} Ağırlığı`;
+    }
+    foot = "Doğrudan hisse para birimine göre dağılım (nakit hariç).";
+  }
+
+  return { slices, defaultVal, defaultLbl, foot };
+}
+
+function renderDonut(fund) {
+  const card = document.getElementById("donutCard");
+  card.style.display = "block";
+  document.getElementById("donutTitle").textContent = `${fund.code} Fon Dağılımı`;
+
+  card.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === state.donutMode);
+  });
+
+  const { slices, defaultVal, defaultLbl, foot } = buildDonutData(fund);
+  const svg = document.getElementById("donutSvg");
+  const legend = document.getElementById("donutLegend");
+  const dcVal = document.getElementById("dcVal");
+  const dcLbl = document.getElementById("dcLbl");
+  const footEl = document.getElementById("donutFoot");
+
+  svg.innerHTML = "";
+  legend.innerHTML = "";
+
+  const total = slices.reduce((s, x) => s + x.value, 0) || 1;
+  const r = 58;
+  const strokeW = 20;
+  const C = 2 * Math.PI * r;
+  const gapPx = slices.length > 1 ? 2.2 : 0;
+
+  // Base subtle ring track
+  svg.appendChild(svgEl("circle", {
+    cx: 80, cy: 80, r: r, fill: "none", stroke: "var(--track)", "stroke-width": strokeW
+  }));
+
+  let offset = 0;
+  const circleRefs = [];
+  const legRefs = [];
+
+  const updateHighlight = () => {
+    const idx = state.activeSliceIdx;
+    circleRefs.forEach((c, i) => {
+      c.style.opacity = (idx == null || idx === i) ? "1" : "0.28";
+      c.setAttribute("stroke-width", idx === i ? strokeW + 3 : strokeW);
+    });
+    legRefs.forEach((l, i) => {
+      l.classList.toggle("active", idx === i);
+      l.style.opacity = (idx == null || idx === i) ? "1" : "0.52";
+    });
+    if (idx != null && slices[idx]) {
+      dcVal.textContent = `%${slices[idx].value.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`;
+      dcLbl.textContent = slices[idx].label;
+    } else {
+      dcVal.textContent = defaultVal;
+      dcLbl.textContent = defaultLbl;
+    }
+  };
+
+  slices.forEach((s, i) => {
+    const frac = s.value / total;
+    const rawLen = frac * C;
+    const g = rawLen > gapPx * 1.45 ? gapPx : 0;
+    const segLen = Math.max(slices.length === 1 ? C : 1.0, rawLen - g);
+
+    const circle = svgEl("circle", {
+      cx: 80, cy: 80, r: r,
+      fill: "none",
+      stroke: s.color,
+      "stroke-width": strokeW,
+      "stroke-dasharray": `${segLen} ${C}`,
+      "stroke-dashoffset": `${-offset}`,
+      transform: "rotate(-90 80 80)",
+      class: "donut-slice"
+    });
+    circle.addEventListener("click", () => {
+      state.activeSliceIdx = (state.activeSliceIdx === i) ? null : i;
+      updateHighlight();
+    });
+    svg.appendChild(circle);
+    circleRefs.push(circle);
+    offset += rawLen;
+
+    const item = el("div", { class: "leg-item", title: `${s.label}${s.sub ? " — " + s.sub : ""}: %${s.value.toFixed(2)}` });
+    const left = el("div", { class: "leg-left" });
+    left.append(el("span", { class: "leg-dot", style: { background: s.color } }), el("span", { class: "leg-name" }, s.label));
+    item.append(left, el("span", { class: "leg-val" }, `%${s.value.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`));
+    item.addEventListener("click", () => {
+      state.activeSliceIdx = (state.activeSliceIdx === i) ? null : i;
+      updateHighlight();
+    });
+    legend.appendChild(item);
+    legRefs.push(item);
+  });
+
+  if (foot) {
+    footEl.style.display = "block";
+    footEl.textContent = foot;
+  } else {
+    footEl.style.display = "none";
+  }
+
+  updateHighlight();
+}
+
+// Market session status (BIST, Avrupa, ABD) — timezone-aware via Intl
+function getMarketClock(tz, date = new Date()) {
+  const fmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: tz,
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  });
+  const parts = fmt.formatToParts(date);
+  const map = {};
+  parts.forEach(p => { map[p.type] = p.value; });
+  const wd = map.weekday; // Mon..Sun
+  const hh = parseInt(map.hour, 10) % 24;
+  const mm = parseInt(map.minute, 10);
+  return { wd, mins: hh * 60 + mm, isWeekend: wd === "Sat" || wd === "Sun" };
+}
+
+function getMarketSessions(now = new Date()) {
+  // BIST (Europe/Istanbul): Açılış 09:40 seans öncesi, 10:00–18:00 sürekli işlem, 18:00–18:10 kapanış seansı
+  const bist = getMarketClock("Europe/Istanbul", now);
+  let bistSt = { code: "closed", text: "Kapalı" };
+  if (!bist.isWeekend) {
+    if (bist.mins >= 9 * 60 + 40 && bist.mins < 10 * 60) bistSt = { code: "pre", text: "Seans Öncesi" };
+    else if (bist.mins >= 10 * 60 && bist.mins < 18 * 60) bistSt = { code: "open", text: "Açık" };
+    else if (bist.mins >= 18 * 60 && bist.mins < 18 * 60 + 10) bistSt = { code: "after", text: "Kapanış Seansı" };
+  }
+
+  // Avrupa (Xetra / Frankfurt — Europe/Berlin): 09:00–17:30 yerel saat (yaz/kış saati otomatik)
+  const eu = getMarketClock("Europe/Berlin", now);
+  let euSt = { code: "closed", text: "Kapalı" };
+  if (!eu.isWeekend) {
+    if (eu.mins >= 8 * 60 + 45 && eu.mins < 9 * 60) euSt = { code: "pre", text: "Açılış Öncesi" };
+    else if (eu.mins >= 9 * 60 && eu.mins < 17 * 60 + 30) euSt = { code: "open", text: "Açık" };
+  }
+
+  // ABD (NYSE / Nasdaq — America/New_York): 04:00–09:30 pre-market, 09:30–16:00 açık, 16:00–20:00 after-hours
+  const us = getMarketClock("America/New_York", now);
+  let usSt = { code: "closed", text: "Kapalı" };
+  if (!us.isWeekend) {
+    if (us.mins >= 4 * 60 && us.mins < 9 * 60 + 30) usSt = { code: "pre", text: "Seans Öncesi" };
+    else if (us.mins >= 9 * 60 + 30 && us.mins < 16 * 60) usSt = { code: "open", text: "Açık" };
+    else if (us.mins >= 16 * 60 && us.mins < 20 * 60) usSt = { code: "after", text: "Seans Sonrası" };
+  }
+
+  return [
+    { name: "BIST", hint: "10:00–18:00 TSİ (hafta içi)", ...bistSt },
+    { name: "Avrupa", hint: "Xetra 09:00–17:30 CET/CEST (hafta içi)", ...euSt },
+    { name: "ABD", hint: "NYSE/Nasdaq 09:30–16:00 ET (hafta içi)", ...usSt }
+  ];
+}
+
+function renderMarkets() {
+  const bar = document.getElementById("mktBar");
+  if (!bar) return;
+  bar.innerHTML = "";
+  getMarketSessions().forEach(m => {
+    const chip = el("div", { class: `mkt-chip ${m.code}`, title: `${m.name}: ${m.text} • ${m.hint}` });
+    chip.append(
+      el("span", { class: "mkt-dot" }),
+      el("strong", {}, m.name),
+      el("span", {}, m.text)
+    );
+    bar.appendChild(chip);
+  });
+}
+
+function renderHero(funds) {
+  const hero = document.getElementById("portfolioHero");
+  const totalTL = funds.reduce((s, f) => s + (f.my_amount_tl || 0), 0);
+  const validFunds = funds.filter(f => f.estimated_tl_diff != null);
+  const totalDiff = validFunds.reduce((s, f) => s + f.estimated_tl_diff, 0);
+  const validBase = validFunds.reduce((s, f) => s + (f.my_amount_tl || 0), 0);
+  const totalPct = validBase > 0 ? (totalDiff / validBase) * 100 : null;
+  const estEndTotal = totalTL + totalDiff;
+  const isAllIn = state.heroMode === "all_in";
+
+  hero.style.display = "block";
+  hero.innerHTML = "";
+
+  // Header with mode toggle (Tüm Para default | Dağılım)
+  const top = el("div", { class: "hero-top" });
+  const titleWrap = el("div", { class: "hero-title-wrap" });
+  titleWrap.append(
+    el("div", { class: "hero-eyebrow" }, isAllIn ? "Tüm Para Tek Fonda Olsaydı" : "Fon Bazlı Hesaplama & Etki"),
+    el("div", { class: "hero-base-line" }, "")
+  );
+  titleWrap.lastChild.append(
+    "Toplam sermaye: ",
+    el("strong", {}, fmtMyTL(totalTL))
+  );
+
+  const seg = el("div", { class: "seg-mini" });
+  [
+    { id: "all_in", label: "Tüm Para" },
+    { id: "split", label: "Dağılım" }
+  ].forEach(m => {
+    const b = el("button", {
+      type: "button",
+      class: `seg-btn ${state.heroMode === m.id ? "active" : ""}`
+    }, m.label);
+    b.onclick = () => {
+      state.heroMode = m.id;
+      try { localStorage.setItem("fon_takip_hero_mode_v4", m.id); } catch (_) {}
+      renderHero(funds);
+    };
+    seg.appendChild(b);
+  });
+  top.append(titleWrap, seg);
+  hero.appendChild(top);
+
+  // Segmented allocation bar (visible in Dağılım mode)
+  if (!isAllIn && totalTL > 0) {
+    const bar = el("div", { class: "alloc-bar" });
+    funds.forEach(f => {
+      const share = ((f.my_amount_tl || 0) / totalTL) * 100;
+      const color = FUND_COLORS[f.code] || "var(--accent)";
+      bar.appendChild(el("div", {
+        class: "alloc-seg",
+        style: { width: `${share}%`, background: color }
+      }));
+    });
+    hero.appendChild(bar);
+  }
+
+  // Unified clickable per-fund rows (replaces separate 3-card strip)
+  const listWrap = el("div", { class: "fund-break-list" });
+  funds.forEach(f => {
+    const color = FUND_COLORS[f.code] || "var(--accent)";
+    const curTL = f.my_amount_tl || 0;
+    const share = totalTL > 0 ? (curTL / totalTL) * 100 : 0;
+    const isSel = state.selectedFund === f.code && state.view === "holdings";
+
+    const row = el("div", {
+      class: `fund-break-row ${isSel ? "selected" : ""}`,
+      style: { "--fc": color }
+    });
+    row.onclick = () => {
+      state.selectedFund = f.code;
+      state.view = "holdings";
+      state.activeSliceIdx = null;
+      render();
+    };
+
+    const rTop = el("div", { class: "fb-top" });
+    const rLeft = el("div", { class: "fb-left" });
+    rLeft.append(
+      el("span", { class: "dot", style: { background: color } }),
+      el("span", { class: "fb-code" }, f.code),
+      el("span", { class: "fb-share" }, isAllIn
+        ? `Pay %${share.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} • %100 senaryo`
+        : `Pay %${share.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`
+      )
+    );
+    if (isSel) {
+      rLeft.append(el("span", { class: "fb-sel" }, "Seçili"));
+    }
+
+    const rBot = el("div", { class: "fb-bot" });
+    const bal = el("div", { class: "fb-bal" });
+    const met = el("div", { class: "fb-metrics" });
+
+    if (isAllIn) {
+      const diff = f.estimated_tl_pct != null ? (totalTL * (f.estimated_tl_pct / 100)) : null;
+      const endTL = diff != null ? (totalTL + diff) : null;
+      const pill = el("div", { class: `delta-pill ${pillCls(diff)}` }, diff != null ? fmtMyTL(diff, true) : "—");
+      rTop.append(rLeft, pill);
+
+      bal.append(
+        fmtMyTL(totalTL),
+        " → ",
+        el("strong", {}, endTL != null ? fmtMyTL(endTL) : "—")
+      );
+      met.append(
+        "Günlük oran: ",
+        el("strong", { class: clsPct(f.estimated_tl_pct) }, fmtPct(f.estimated_tl_pct))
+      );
+    } else {
+      const diff = f.estimated_tl_diff;
+      const endTL = diff != null ? (curTL + diff) : null;
+      const impactOnTotal = (diff != null && totalTL > 0) ? (diff / totalTL) * 100 : null;
+      const pill = el("div", { class: `delta-pill ${pillCls(diff)}` }, diff != null ? fmtMyTL(diff, true) : "—");
+      rTop.append(rLeft, pill);
+
+      bal.append(
+        fmtMyTL(curTL),
+        " → ",
+        el("strong", {}, endTL != null ? fmtMyTL(endTL) : "—")
+      );
+      met.append(
+        "Fon ",
+        el("strong", { class: clsPct(f.estimated_tl_pct) }, fmtPct(f.estimated_tl_pct)),
+        el("span", { class: "fb-sep" }, "•"),
+        "Toplama ",
+        el("strong", { class: clsPct(impactOnTotal) }, fmtPct(impactOnTotal))
+      );
+    }
+    rBot.append(bal, met);
+
+    // Merged unit price + coverage micro-line (from the former 3-card strip)
+    const rPrices = el("div", { class: "fb-prices" });
+    const pLeft = el("div");
+    pLeft.append(
+      "TEFAS ",
+      el("strong", {}, `${fmtPrice(f.tefas_price)} ₺`),
+      " → Tahm ",
+      el("strong", {}, `${fmtPrice(f.estimated_price)} ₺`)
+    );
+    const covText = f.covered_weight != null
+      ? `Kapsam %${Number(f.covered_weight).toLocaleString("tr-TR", { maximumFractionDigits: 2 })}`
+      : "Kapsam —";
+    const rRightWrap = el("div", { style: { display: "inline-flex", alignItems: "center", gap: "6px", flexWrap: "wrap" } });
+    const hSplit = calcStockFxSplit(f, state.data && state.data.fx);
+    if (hSplit.coveredWeight > 0) {
+      rRightWrap.append(
+        el("span", { class: `fx-chip-mini ${pillCls(hSplit.stockContrib)}` }, `Hisse ${fmtPct(hSplit.stockContrib, 2)}`),
+        el("span", { class: `fx-chip-mini ${pillCls(hSplit.fxContrib)}` }, `Kur ${fmtPct(hSplit.fxContrib, 2)}`)
+      );
+    } else {
+      rRightWrap.append(el("span", {}, covText));
+    }
+    rPrices.append(pLeft, rRightWrap);
+
+    row.append(rTop, rBot, rPrices);
+    listWrap.appendChild(row);
+  });
+  hero.appendChild(listWrap);
+
+  // Compact overall total footer
+  const foot = el("div", { class: "hero-foot" });
+  const fLeft = el("div", { class: "hero-foot-left" });
+  fLeft.append(
+    isAllIn ? "Mevcut karma portföy: " : "Toplam: ",
+    el("strong", {}, fmtMyTL(totalTL)),
+    " → ",
+    el("strong", {}, fmtMyTL(estEndTotal))
+  );
+  const fRight = el("div", { class: `hero-foot-right ${clsPct(totalDiff)}` });
+  fRight.append(
+    validFunds.length ? fmtMyTL(totalDiff, true) : "—",
+    totalPct != null ? ` (${fmtPct(totalPct)})` : ""
+  );
+  foot.append(fLeft, fRight);
+  hero.appendChild(foot);
+
+  hero.appendChild(el("div", { class: "hero-foot-note" },
+    isAllIn
+      ? `Her satır ${fmtMyTL(totalTL)} tutarının tamamı tek o fonda olsaydı oluşacak tahmini sonucu gösterir; satıra dokununca hisselerini açar.`
+      : "“Toplama” değeri, ilgili fonun tüm portföye (%) katkısını gösterir; satıra dokununca hisselerini açar."
+  ));
+}
+
+function renderSortButtons() {
+  const row = document.getElementById("sortRow");
+  row.innerHTML = "";
+  if (state.view === "holdings") {
+    const defs = [
+      { id: "weight", label: "Ağırlığa Göre" },
+      { id: "gainers", label: "En Çok Yükselen" },
+      { id: "losers", label: "En Çok Düşen" },
+      { id: "impact", label: "Fona En Çok Etki" }
+    ];
+    defs.forEach(def => {
+      const btn = el("button", { class: `sort-btn ${state.sortBy === def.id ? "active" : ""}` }, def.label);
+      btn.onclick = () => { state.sortBy = def.id; renderListOnly(); renderSortButtons(); };
+      row.appendChild(btn);
+    });
+  } else {
+    const bAll = el("button", { class: `sort-btn ${!state.onlyShared ? "active" : ""}` }, "Tüm Hisseler");
+    bAll.onclick = () => { state.onlyShared = false; renderListOnly(); renderSortButtons(); };
+    const bShared = el("button", { class: `sort-btn ${state.onlyShared ? "active" : ""}` }, "Sadece Ortaklar");
+    bShared.onclick = () => { state.onlyShared = true; renderListOnly(); renderSortButtons(); };
+    row.append(bAll, bShared);
+  }
+}
+
+function renderListOnly() {
+  const d = state.data;
+  if (!d) return;
+
+  const list = document.getElementById("contentList");
+  const miss = document.getElementById("missingList");
+  list.innerHTML = "";
+  miss.innerHTML = "";
+  miss.style.display = "none";
+
+  const qRaw = state.search.trim();
+  const qNorm = normText(qRaw);
+  const match = (sym, name) => !qNorm || normText(sym).includes(qNorm) || normText(name).includes(qNorm);
+
+  if (state.view === "holdings") {
+    const f = d.funds.find(x => x.code === state.selectedFund);
+    if (!f) return;
+
+    const fColor = FUND_COLORS[f.code] || "var(--accent)";
+    const maxW = Math.max(0.1, ...(f.holdings || []).map(h => h.weight || 0));
+
+    let items = (f.holdings || []).filter(h => match(h.symbol, h.name));
+
+    items.sort((a, b) => {
+      if (state.sortBy === "gainers") {
+        if (a.tl_pct == null && b.tl_pct == null) return b.weight - a.weight;
+        if (a.tl_pct == null) return 1;
+        if (b.tl_pct == null) return -1;
+        return b.tl_pct - a.tl_pct;
+      }
+      if (state.sortBy === "losers") {
+        if (a.tl_pct == null && b.tl_pct == null) return b.weight - a.weight;
+        if (a.tl_pct == null) return 1;
+        if (b.tl_pct == null) return -1;
+        return a.tl_pct - b.tl_pct;
+      }
+      if (state.sortBy === "impact") {
+        const ia = calcContribution(a);
+        const ib = calcContribution(b);
+        if (ia == null && ib == null) return b.weight - a.weight;
+        if (ia == null) return 1;
+        if (ib == null) return -1;
+        return Math.abs(ib) - Math.abs(ia);
+      }
+      return b.weight - a.weight;
+    });
+
+    const hd = el("div", { class: "sec-hd" });
+    hd.append(
+      el("span", {}, qRaw ? `Eşleşen hisseler (${items.length} / ${f.holdings.length})` : `Doğrulanmış hisseler (${items.length} adet)`),
+      el("span", { class: "sec-hd-sub" }, `Çubuk ölçeği: maks. %${maxW.toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`)
+    );
+    list.appendChild(hd);
+
+    if (!items.length) {
+      const emp = el("div", { class: "empty" }, `"${qRaw}" için doğrulanan hisselerde eşleşme bulunamadı.`);
+      if (qRaw) {
+        const br = el("br");
+        const clr = el("button", { class: "clear-link", type: "button" }, "Aramayı temizle");
+        clr.onclick = clearSearch;
+        emp.append(br, clr);
+      }
+      list.appendChild(emp);
+    } else {
+      items.forEach(h => {
+        const row = el("div", { class: "row" });
+        const main = el("div", { class: "row-main" });
+        const left = el("div", { class: "row-left" });
+        const sym = el("div", { class: "sym" }, h.symbol);
+        sym.append(el("span", { class: "w-pill" }, fmtWeight(h.weight)));
+
+        const contrib = calcContribution(h);
+        if (contrib != null && (state.sortBy === "impact" || Math.abs(contrib) >= 0.05)) {
+          sym.append(el("span", { class: `impact-pill ${pillCls(contrib)}` }, `Etki ${contrib > 0 ? "+" : ""}${contrib.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`));
+        }
+        left.append(sym, el("div", { class: "name" }, `${h.name} • ${h.currency}`));
+
+        const right = el("div", { class: "right" });
+        right.append(
+          el("div", { class: `tl-pct ${clsPct(h.tl_pct)}` }, h.tl_pct == null ? "Veri yok" : `${fmtPct(h.tl_pct)} TL`),
+          el("div", { class: "sub-price" }, h.price == null ? "yfinance eşleşmedi" : `${fmtPrice(h.price)} ${h.currency} (${fmtPct(h.stock_pct)})`)
+        );
+        main.append(left, right);
+
+        const track = el("div", { class: "mini-bar-track" });
+        const pctWidth = Math.max(1.8, Math.min(100, (h.weight / maxW) * 100));
+        track.appendChild(el("div", {
+          class: "mini-bar-fill",
+          style: { width: `${pctWidth}%`, background: fColor }
+        }));
+
+        row.append(main, track);
+        list.appendChild(row);
+      });
+    }
+
+    // Missing / unweighted holdings (e.g., IJC)
+    const missingRaw = f.unweighted_holdings || [];
+    if (missingRaw.length) {
+      const mFiltered = missingRaw.filter(u => match(u.symbol, u.name));
+      if (mFiltered.length || !qRaw) {
+        miss.style.display = "block";
+        miss.appendChild(el("div", { class: "sec-hd" }, qRaw
+          ? `PDF'te % kesik hisseler (${mFiltered.length} / ${missingRaw.length} eşleşti)`
+          : `PDF'te % sütunu kesik çıkan hisseler (${missingRaw.length} adet — toplam tahmin dışı)`));
+        mFiltered.forEach(u => {
+          const row = el("div", { class: "row" });
+          const left = el("div", { class: "row-left" });
+          const sym = el("div", { class: "sym" }, u.symbol);
+          sym.append(el("span", { class: "miss-pill" }, "% eksik"));
+          left.append(sym, el("div", { class: "name" }, `${u.name} • ${u.currency}`));
+          row.appendChild(left);
+          miss.appendChild(row);
+        });
+      }
+    }
+  } else {
+    // Overlaps tab
+    let ov = (d.overlaps || []).filter(o => {
+      if (state.onlyShared && (!o.funds || o.funds.length < 2)) return false;
+      return match(o.symbol, o.name);
+    });
+    const maxEff = Math.max(0.1, ...(d.overlaps || []).map(o => o.effective_weight || 0));
+    const sharedCount = (d.overlaps || []).filter(o => o.funds && o.funds.length > 1).length;
+
+    const hd = el("div", { class: "sec-hd" });
+    hd.append(
+      el("span", {}, `Ortak hisseler (${sharedCount} adet) • Gösterilen: ${ov.length}`),
+      el("span", { class: "sec-hd-sub" }, "Portföy toplam payı")
+    );
+    list.appendChild(hd);
+
+    if (!ov.length) {
+      list.appendChild(el("div", { class: "empty" }, qRaw ? `"${qRaw}" için eşleşme bulunamadı.` : "Kriterlere uyan hisse yok."));
+    } else {
+      ov.forEach(o => {
+        const row = el("div", { class: "row" });
+        const main = el("div", { class: "row-main" });
+        const left = el("div", { class: "row-left" });
+        const top = el("div", { class: "sym" }, o.symbol);
+        if (o.funds.length > 1) top.append(el("span", { class: "w-pill" }, "ORTAK"));
+        left.append(top, el("div", { class: "name" }, `${o.name} • ${o.funds.map(f => `${f.code} ${fmtWeight(f.weight)}`).join(" • ")}`));
+
+        const right = el("div", { class: "right" });
+        right.append(
+          el("div", { class: "tl-pct" }, fmtWeight(o.effective_weight)),
+          el("div", { class: "sub-price" }, "Toplam pay")
+        );
+        main.append(left, right);
+
+        const track = el("div", { class: "mini-bar-track" });
+        const pctW = Math.max(1.8, Math.min(100, (o.effective_weight / maxEff) * 100));
+        track.appendChild(el("div", {
+          class: "mini-bar-fill",
+          style: { width: `${pctW}%`, background: o.funds.length > 1 ? "var(--accent)" : "var(--muted)" }
+        }));
+        row.append(main, track);
+        list.appendChild(row);
+      });
+    }
+  }
+}
+
+function render() {
+  const d = state.data;
+  if (!d) return;
+
+  document.getElementById("updated").textContent = `Son: ${d.updated_at} • ~3 dk önbellek`;
+  document.getElementById("liveDot").style.background = "var(--pos)";
+
+  // Market sessions
+  renderMarkets();
+
+  // FX strip
+  const fxBar = document.getElementById("fxBar");
+  fxBar.innerHTML = "";
+  ["USD", "EUR", "DKK", "CAD", "NOK"].forEach(c => {
+    const fx = d.fx && d.fx[c];
+    if (!fx) return;
+    const chip = el("div", { class: "chip" });
+    chip.append(
+      el("span", { class: "chip-lbl" }, `${c}/TRY`),
+      el("span", { class: "chip-val" }, fx.price.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })),
+      el("span", { class: clsPct(fx.pct), style: { fontWeight: "700" } }, fmtPct(fx.pct))
+    );
+    fxBar.appendChild(chip);
+  });
+
+  // Hero portfolio summary
+  renderHero(d.funds || []);
+
+
+
+  // Main tabs
+  document.getElementById("tabHoldings").classList.toggle("active", state.view === "holdings");
+  document.getElementById("tabOverlaps").classList.toggle("active", state.view === "overlaps");
+
+  const estBox = document.getElementById("estBox");
+  const donutCard = document.getElementById("donutCard");
+  const searchInput = document.getElementById("searchInput");
+
+  if (state.view === "holdings") {
+    const f = (d.funds || []).find(x => x.code === state.selectedFund);
+    searchInput.placeholder = `${f ? f.code : "Fon"} içinde hisse veya kod ara (ör. NVDA, Aselsan)...`;
+    if (f) {
+      estBox.style.display = "block";
+      estBox.innerHTML = "";
+      const top = el("div", { class: "est-top" });
+      top.append(
+        el("span", { class: "est-title" }, `${f.code} Gün Sonu Tahmini`),
+        el("span", { class: `est-title ${clsPct(f.estimated_tl_pct)}` }, `${fmtPct(f.estimated_tl_pct)} (${fmtPrice(f.estimated_price)} ₺)`)
+      );
+      estBox.appendChild(top);
+      if (f.band_pct != null) {
+        const low = f.estimated_tl_pct - f.band_pct;
+        const high = f.estimated_tl_pct + f.band_pct;
+        const mid = el("div", { class: "est-mid" });
+        mid.append(
+          el("span", {}, "Bant: "),
+          `${fmtPct(low)} – ${fmtPct(high)}   `,
+          el("span", {}, state.privacy ? `• ${MASK_TL} için: ` : `• ${(f.my_amount_tl || 0).toLocaleString("tr-TR")} ₺ için: `),
+          el("strong", { class: clsPct(f.estimated_tl_diff) }, f.estimated_tl_diff != null ? fmtMyTL(f.estimated_tl_diff, true) : "—")
+        );
+        estBox.appendChild(mid);
+      }
+      const split = calcStockFxSplit(f, d.fx);
+      if (split.coveredWeight > 0) {
+        const maxAbs = Math.max(0.15, Math.abs(split.stockContrib), Math.abs(split.fxContrib));
+        const sBox = el("div", { class: "split-box" });
+
+        const makeSplitItem = (label, val, sub) => {
+          const item = el("div", { class: "split-item" });
+          const hd = el("div", { class: "split-head" });
+          hd.append(
+            el("span", { class: "split-lbl" }, label),
+            el("span", { class: `split-val ${clsPct(val)}` }, fmtPct(val))
+          );
+          const track = el("div", { class: "split-track" });
+          const wPct = Math.min(100, Math.max(4, (Math.abs(val) / maxAbs) * 100));
+          track.appendChild(el("div", {
+            class: `split-fill ${pillCls(val)}`,
+            style: { width: `${wPct}%` }
+          }));
+          item.append(hd, track, el("div", { class: "split-sub" }, sub));
+          return item;
+        };
+
+        sBox.append(
+          makeSplitItem("Hisse Etkisi", split.stockContrib, "Yerel borsa fiyat hareketi"),
+          makeSplitItem("Kur Etkisi", split.fxContrib, "TL karşısında döviz değişimi")
+        );
+        estBox.appendChild(sBox);
+      }
+
+      const feeStr = f.daily_fee_pct != null ? f.daily_fee_pct.toFixed(4) : "—";
+      estBox.appendChild(el("div", { class: "est-note" },
+        `Rapor: ${f.report_date || "—"} • Canlı kapsam: %${f.covered_weight} / %${f.total_equity_weight} • Nakit/repo: +${(f.cash_contrib_pct || 0).toFixed(3)}% • Gider: -${feeStr}%. ABD kapanış saati ve ay içi işlemler nedeniyle birebir TEFAS kapanışı değildir.`
+      ));
+
+      renderDonut(f);
+    }
+  } else {
+    estBox.style.display = "none";
+    donutCard.style.display = "none";
+    searchInput.placeholder = "Tüm fonlarda ortak hisse ara...";
+  }
+
+  renderSortButtons();
+  renderListOnly();
+}
+
+function clearSearch() {
+  state.search = "";
+  const input = document.getElementById("searchInput");
+  input.value = "";
+  document.getElementById("searchClear").classList.remove("show");
+  renderListOnly();
+  input.focus();
+}
+
+async function load(force = false) {
+  if (isLoading) return;
+  isLoading = true;
+  const icon = document.getElementById("refreshIcon");
+  const btn = document.getElementById("refreshBtn");
+  btn.disabled = true;
+  icon.classList.add("spin");
+  updateAutoBtn();
+  try {
+    const res = await fetch(force ? "/api/dashboard?refresh=1" : "/api/dashboard");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    state.data = await res.json();
+    render();
+  } catch (err) {
+    document.getElementById("updated").textContent = "Veri alınamadı";
+    document.getElementById("liveDot").style.background = "var(--neg)";
+  } finally {
+    isLoading = false;
+    lastLoadAt = Date.now();
+    nextRefreshAt = lastLoadAt + AUTO_REFRESH_SEC * 1000;
+    btn.disabled = false;
+    icon.classList.remove("spin");
+    updateAutoBtn();
+  }
+}
+
+document.getElementById("privacyBtn").onclick = () => {
+  state.privacy = !state.privacy;
+  try { localStorage.setItem("fon_takip_privacy", state.privacy ? "1" : "0"); } catch (_) {}
+  applyPrivacyUI();
+  if (state.data) render();
+};
+
+document.getElementById("autoBtn").onclick = () => {
+  state.autoRefresh = !state.autoRefresh;
+  try { localStorage.setItem("fon_takip_auto_refresh", state.autoRefresh ? "1" : "0"); } catch (_) {}
+  if (state.autoRefresh) {
+    if (lastLoadAt > 0 && Date.now() - lastLoadAt >= AUTO_REFRESH_SEC * 1000 && !isLoading) {
+      load(false);
+    } else {
+      nextRefreshAt = Date.now() + AUTO_REFRESH_SEC * 1000;
+    }
+  }
+  updateAutoBtn();
+};
+
+setInterval(() => {
+  if (!state.autoRefresh || isLoading) {
+    updateAutoBtn();
+    return;
+  }
+  if (document.hidden) return;
+  if (new Date().getSeconds() === 0) renderMarkets();
+  if (nextRefreshAt > 0 && Date.now() >= nextRefreshAt) {
+    load(false);
+  } else {
+    updateAutoBtn();
+  }
+}, 1000);
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && state.autoRefresh && !isLoading) {
+    if (nextRefreshAt > 0 && Date.now() >= nextRefreshAt) {
+      load(false);
+    } else {
+      updateAutoBtn();
+    }
+  }
+});
+
+document.getElementById("refreshBtn").onclick = () => load(true);
+document.getElementById("tabHoldings").onclick = () => { state.view = "holdings"; render(); };
+document.getElementById("tabOverlaps").onclick = () => { state.view = "overlaps"; render(); };
+
+document.querySelectorAll(".seg-btn").forEach(btn => {
+  btn.onclick = () => {
+    state.donutMode = btn.dataset.mode;
+    state.activeSliceIdx = null;
+    const f = state.data && state.data.funds.find(x => x.code === state.selectedFund);
+    if (f) renderDonut(f);
+  };
+});
+
+const searchInput = document.getElementById("searchInput");
+const searchClear = document.getElementById("searchClear");
+searchInput.addEventListener("input", () => {
+  state.search = searchInput.value;
+  searchClear.classList.toggle("show", state.search.length > 0);
+  renderListOnly();
+});
+searchClear.addEventListener("click", clearSearch);
+
+renderMarkets();
+load(false);
+</script>
+</body>
+</html>
+
